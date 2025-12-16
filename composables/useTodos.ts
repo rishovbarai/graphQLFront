@@ -16,20 +16,44 @@ export const useTodos = () => {
   };
 
   const createTodo = async (title: string, order?: number): Promise<Todo> => {
-    return await $fetch<Todo>(`${apiBase}/todos`, {
-      method: 'POST',
-      body: { title, order },
+    const createTodoInput = { title, order };
+    console.log('Sending REST API create request with variables:', {
+      createTodoInput,
     });
+    
+    const response = await $fetch<Todo>(`${apiBase}/todos`, {
+      method: 'POST',
+      body: createTodoInput,
+    });
+    
+    console.log('REST API create response:', response);
+    
+    return response;
   };
 
   const updateTodo = async (
     id: number,
     updates: Partial<Todo>,
   ): Promise<Todo> => {
-    return await $fetch<Todo>(`${apiBase}/todos/${id}`, {
+    console.log('updateTodo - id:', id);
+    console.log('updateTodo - updates:', updates);
+    
+    const updateTodoInput = { ...updates };
+    console.log('updateTodo - updateTodoInput:', updateTodoInput);
+    
+    console.log('Sending REST API update request with variables:', {
+      id,
+      updateTodoInput,
+    });
+    
+    const response = await $fetch<Todo>(`${apiBase}/todos/${id}`, {
       method: 'PATCH',
       body: updates,
     });
+    
+    console.log('REST API update response:', response);
+    
+    return response;
   };
 
   const deleteTodo = async (id: number): Promise<void> => {
